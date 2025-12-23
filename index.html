@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>享慢 XIǍNG MÀN | 窗簾訂製</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-card: #1a1a1a;
+            --text-primary: #f5f0e8;
+            --text-secondary: #a09a90;
+            --text-muted: #5a5650;
+            --accent: #c9a86c;
+            --accent-light: #e8d4a8;
+            --border: #2a2824;
+            --border-light: #3a3830;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', 'Cormorant Garamond', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            padding-bottom: 60px;
+        }
+
+        /* Header */
+        header {
+            padding: 48px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .logo {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            font-style: italic;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 36px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px 0;
+            background: none;
+            border: none;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.4s ease;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+        }
+
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 16px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 300;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+            transition: border-color 0.3s ease;
+            -webkit-appearance: none;
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-bottom-color: var(--accent);
+        }
+
+        input[type="number"]::placeholder {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .input-suffix {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* Toggle Buttons */
+        .toggle-group {
+            display: flex;
+            gap: 1px;
+            background: var(--border);
+            padding: 1px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 14px 0;
+            background: var(--bg-secondary);
+            border: none;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .toggle-btn.active {
+            background: var(--bg-card);
+            color: var(--accent);
+        }
+
+        /* Checkbox Style */
+        .option-card {
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .option-card.selected {
+            border-color: var(--accent);
+            background: rgba(201, 168, 108, 0.05);
+        }
+
+        .option-card input {
+            display: none;
+        }
+
+        .option-info h4 {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .option-info p {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .option-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .option-check {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin-left: 16px;
+        }
+
+        .option-card.selected .option-check {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .option-check svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option-card.selected .option-check svg {
+            opacity: 1;
+        }
+
+        /* Calculate Button */
+        .calc-btn {
+            width: 100%;
+            padding: 20px;
+            background: transparent;
+            border: 1px solid var(--accent);
+            font-family: 'Noto Serif TC', serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            z-index: 0;
+        }
+
+        .calc-btn:hover::before {
+            transform: translateY(0);
+        }
+
+        .calc-btn span {
+            position: relative;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+
+        .calc-btn:hover span {
+            color: var(--bg-primary);
+        }
+
+        /* Results */
+        .results {
+            display: none;
+            margin-top: 48px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .results-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .results-total {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        .results-total small {
+            font-size: 20px;
+            color: var(--text-muted);
+        }
+
+        .result-items {
+            border-top: 1px solid var(--border);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        .result-item-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Footer Note */
+        .note {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 40px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 380px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .logo {
+                font-size: 28px;
+                letter-spacing: 6px;
+            }
+
+            input[type="number"] {
+                font-size: 20px;
+            }
+
+            .results-total {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">Bespoke Curtains</div>
+            <h1 class="logo">享慢</h1>
+            <p class="tagline">Slow Living, Refined Spaces</p>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-type="c-type">C型窗 三摺</button>
+            <button class="tab-btn" data-type="seamless">無縫布 / 紗</button>
+        </nav>
+
+        <section class="section">
+            <div class="section-label">尺寸 Dimensions</div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label class="input-label">寬度</label>
+                    <input type="number" id="width" placeholder="—">
+                    <div class="input-suffix">CM</div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">高度</label>
+                    <input type="number" id="height" placeholder="—">
+                    <div class="input-suffix">CM</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="c-type-section">
+            <div class="section-label">布料 Fabric</div>
+            
+            <div class="input-group">
+                <label class="input-label">布幅</label>
+                <div class="toggle-group">
+                    <button class="toggle-btn active" data-value="150" data-group="fabric">150 CM</button>
+                    <button class="toggle-btn" data-value="280" data-group="fabric">280 CM 大幅</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">布量倍數</label>
+                <div class="toggle-group">
+                    <button class="toggle-btn active" data-value="2" data-group="multiplier">2.0 倍</button>
+                    <button class="toggle-btn" data-value="2.3" data-group="multiplier">2.3 倍</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">對花高度</label>
+                <input type="number" id="patternRepeat" placeholder="無對花填 0" value="0">
+                <div class="input-suffix">CM · 無對花需加一尺綁帶</div>
+            </div>
+        </section>
+
+        <section class="section hidden" id="seamless-section">
+            <div class="section-label">布料 Fabric</div>
+            
+            <div class="input-group">
+                <label class="input-label">布量倍數</label>
+                <div class="toggle-group">
+                    <button class="toggle-btn active" data-value="2" data-group="seamlessMultiplier">2.0 倍</button>
+                    <button class="toggle-btn" data-value="2.3" data-group="seamlessMultiplier">2.3 倍</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-label">定價 Pricing</div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label class="input-label">布價</label>
+                    <input type="number" id="fabricPrice" placeholder="—">
+                    <div class="input-suffix">NT$ / 尺</div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">車工</label>
+                    <input type="number" id="sewingPrice" placeholder="150" value="150">
+                    <div class="input-suffix">NT$ / 幅</div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">定型費</label>
+                <input type="number" id="shapingPrice" placeholder="65" value="65">
+                <div class="input-suffix">NT$ / 尺 · 視布材質或客需求</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-label">配件 Accessories</div>
+            
+            <label class="option-card" id="trackOption">
+                <input type="checkbox" id="needTrack">
+                <div class="option-info">
+                    <h4>鋁合金滑軌 380型</h4>
+                    <p>M型高品質 · 基本5尺起</p>
+                </div>
+                <div class="option-price">$135/尺</div>
+                <div class="option-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </label>
+
+            <label class="option-card" id="snakeTrackOption">
+                <input type="checkbox" id="needSnakeTrack">
+                <div class="option-info">
+                    <h4>蛇形專用軌</h4>
+                    <p>基本5尺起</p>
+                </div>
+                <div class="option-price">$200/尺</div>
+                <div class="option-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </label>
+        </section>
+
+        <button class="calc-btn" onclick="calculate()">
+            <span>計算報價</span>
+        </button>
+
+        <div class="results" id="results">
+            <div class="results-header">
+                <div class="results-title">估價總計</div>
+                <div class="results-total"><small>NT$</small> <span id="totalPrice">0</span></div>
+            </div>
+
+            <div class="result-items">
+                <div class="result-item">
+                    <span class="result-item-label">幅數</span>
+                    <span class="result-item-value" id="resPanels">—</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-item-label">尺數</span>
+                    <span class="result-item-value" id="resFeet">—</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-item-label">布料費用</span>
+                    <span class="result-item-value" id="resFabric">—</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-item-label">車工費用</span>
+                    <span class="result-item-value" id="resSewing">—</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-item-label">定型費用</span>
+                    <span class="result-item-value" id="resShaping">—</span>
+                </div>
+                <div class="result-item hidden" id="resTrackRow">
+                    <span class="result-item-label">軌道費用</span>
+                    <span class="result-item-value" id="resTrack">—</span>
+                </div>
+                <div class="result-item hidden" id="resSnakeRow">
+                    <span class="result-item-label">蛇形軌費用</span>
+                    <span class="result-item-value" id="resSnake">—</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="note">
+            報價僅供參考，實際價格以現場丈量為準<br>
+            高度超過245公分需接布另計工資
+        </p>
+    </div>
+
+    <script>
+        let currentType = 'c-type';
+        let selections = {
+            fabric: '150',
+            multiplier: '2',
+            seamlessMultiplier: '2'
+        };
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentType = this.dataset.type;
+                
+                document.getElementById('c-type-section').classList.toggle('hidden', currentType !== 'c-type');
+                document.getElementById('seamless-section').classList.toggle('hidden', currentType === 'c-type');
+            });
+        });
+
+        // Toggle buttons
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const group = this.dataset.group;
+                document.querySelectorAll(`.toggle-btn[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selections[group] = this.dataset.value;
+            });
+        });
+
+        // Option cards
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const checkbox = this.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+                this.classList.toggle('selected', checkbox.checked);
+            });
+        });
+
+        function calculate() {
+            const width = parseFloat(document.getElementById('width').value) || 0;
+            const height = parseFloat(document.getElementById('height').value) || 0;
+            const fabricPrice = parseFloat(document.getElementById('fabricPrice').value) || 0;
+            const sewingPrice = parseFloat(document.getElementById('sewingPrice').value) || 150;
+            const shapingPrice = parseFloat(document.getElementById('shapingPrice').value) || 65;
+            const needTrack = document.getElementById('needTrack').checked;
+            const needSnakeTrack = document.getElementById('needSnakeTrack').checked;
+
+            if (width <= 0 || height <= 0) {
+                alert('請輸入有效的寬度和高度');
+                return;
+            }
+
+            let panels, feet, fabricCost, sewingCost, shapingCost;
+
+            if (currentType === 'c-type') {
+                const fabricWidth = parseFloat(selections.fabric);
+                const multiplier = parseFloat(selections.multiplier);
+                const patternRepeat = parseFloat(document.getElementById('patternRepeat').value) || 0;
+
+                panels = Math.ceil((width * multiplier) / fabricWidth);
+                feet = Math.ceil((height + 30 + patternRepeat) * panels / 30);
+                const sewingPanels = Math.ceil((width * multiplier) / 90);
+
+                fabricCost = feet * fabricPrice;
+                sewingCost = sewingPanels * sewingPrice;
+                shapingCost = feet * shapingPrice;
+            } else {
+                const multiplier = parseFloat(selections.seamlessMultiplier);
+                
+                feet = Math.ceil((width * multiplier) / 30);
+                panels = Math.ceil((width * multiplier) / 90);
+
+                fabricCost = feet * fabricPrice;
+                sewingCost = panels * sewingPrice;
+                shapingCost = feet * shapingPrice;
+            }
+
+            const widthInFeet = Math.max(Math.ceil(width / 30), 5);
+            const trackCost = needTrack ? widthInFeet * 135 : 0;
+            const snakeTrackCost = needSnakeTrack ? widthInFeet * 200 : 0;
+            const total = fabricCost + sewingCost + shapingCost + trackCost + snakeTrackCost;
+
+            // Update UI
+            document.getElementById('resPanels').textContent = panels + ' 幅';
+            document.getElementById('resFeet').textContent = feet + ' 尺';
+            document.getElementById('resFabric').textContent = '$' + fabricCost.toLocaleString();
+            document.getElementById('resSewing').textContent = '$' + sewingCost.toLocaleString();
+            document.getElementById('resShaping').textContent = '$' + shapingCost.toLocaleString();
+            
+            document.getElementById('resTrackRow').classList.toggle('hidden', !needTrack);
+            document.getElementById('resTrack').textContent = '$' + trackCost.toLocaleString();
+            
+            document.getElementById('resSnakeRow').classList.toggle('hidden', !needSnakeTrack);
+            document.getElementById('resSnake').textContent = '$' + snakeTrackCost.toLocaleString();
+
+            document.getElementById('totalPrice').textContent = total.toLocaleString();
+            document.getElementById('results').classList.add('show');
+            
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
